@@ -1,6 +1,7 @@
 package pages;
 
 import base.BasePage;
+import components.Header;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -8,10 +9,10 @@ import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class CheckoutStepOnePage extends BasePage {
-
-
+    private Header header;
     public CheckoutStepOnePage(WebDriver driver) {
         super(driver);
+        header = new Header(driver);
     }
 
     //---------------------Lokatori i geteri za elemente-------------------------

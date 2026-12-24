@@ -2,35 +2,37 @@ package base;
 
 import components.Header;
 import components.InventoryItemComponent;
-import io.github.bonigarcia.wdm.WebDriverManager;
+//import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.ITestResult;
 import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
 import pages.*;
+
+import java.time.Duration;
 
 public class BaseTest {
     protected WebDriver driver;
     protected WebDriverWait shortWait;
 
-    public LoginPage loginPage;
-    public InventoryPage inventoryPage;
-    public Header headerPage;
-    public SingleItemPage singleItemPage;
-    public CartPage cartPage;
-    public InventoryItemComponent inventoryItemComponent;
-    public CheckoutStepOnePage checkoutStepOnePage;
-    public CheckoutStepTwoPage checkoutStepTwoPage;
-    public CheckoutCompletePage checkoutCompletePage;
-
-    @BeforeClass
+    @BeforeMethod
     public void setUp(){
-        WebDriverManager.firefoxdriver().setup();
         FirefoxOptions options = new FirefoxOptions();
         options.addArguments("-headless");
         driver = new FirefoxDriver(options);
+        shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        driver.manage().window().maximize();
+        driver.navigate().to("https://www.saucedemo.com/");
     }
-
+    @AfterMethod
+    public void tearDown(ITestResult result) {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 }

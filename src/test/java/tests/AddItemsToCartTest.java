@@ -1,7 +1,6 @@
 package tests;
 
 import base.BaseTest;
-import components.Header;
 import components.InventoryItemComponent;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -15,24 +14,23 @@ import org.testng.annotations.Test;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
-import org.testng.ITestResult;
 
 public class AddItemsToCartTest extends BaseTest {
+    private LoginPage loginPage;
+    private InventoryPage inventoryPage;
+    private SingleItemPage singleItemPage;
+    private CartPage cartPage;
 
     private List<WebElement> chosenRandomItems;
 
     @BeforeMethod
     public void testSetUp() throws InterruptedException {
 
-        shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
-        driver.manage().window().maximize();
-        driver.navigate().to("https://www.saucedemo.com/");
         chosenRandomItems = new ArrayList<>();
 
         loginPage = new LoginPage(driver);
         inventoryPage = new InventoryPage(driver);
         singleItemPage = new SingleItemPage(driver);
-        headerPage = new Header(driver);
         cartPage = new CartPage(driver);
 
         loginPage.login(TestData.validUsername, TestData.validPassword);
@@ -40,14 +38,14 @@ public class AddItemsToCartTest extends BaseTest {
     @Test(priority = 1)
     public void canAddOneItemFromInventoryPage() throws InterruptedException {
            Assert.assertFalse(inventoryPage.getInventoryItems().isEmpty());
-           Assert.assertFalse(headerPage.isCartBadgeVisible());
+           Assert.assertFalse(inventoryPage.getHeader().isCartBadgeVisible());
         InventoryItemComponent item = inventoryPage.getInventoryItemComponent(chosenRandomItems);
            String itemName = item.getItemName();
            String itemPrice =item.getItemPrice();
         item.clickAddToCartButton();
-           Assert.assertTrue(headerPage.isCartBadgeVisible());
-           Assert.assertEquals(headerPage.getNumberInBadge(), 1);
-        headerPage.clickCartIcon();
+           Assert.assertTrue(inventoryPage.getHeader().isCartBadgeVisible());
+           Assert.assertEquals(inventoryPage.getHeader().getNumberInBadge(), 1);
+        inventoryPage.getHeader().clickCartIcon();
            Assert.assertTrue(cartPage.isCheckoutButtonDisplayed());
            System.out.println("EXPECTED: " + itemName);
            System.out.println("ACTUAL: " + cartPage.getItemInCartName());
@@ -58,7 +56,7 @@ public class AddItemsToCartTest extends BaseTest {
     @Test(priority = 2)
     public void canAddThreeItemsFromInventoryPage() throws InterruptedException {
            Assert.assertFalse(inventoryPage.getInventoryItems().isEmpty());
-           Assert.assertFalse(headerPage.isCartBadgeVisible());
+           Assert.assertFalse(inventoryPage.getHeader().isCartBadgeVisible());
 
         InventoryItemComponent item = inventoryPage.getInventoryItemComponent(chosenRandomItems);
         String itemName = item.getItemName();
@@ -75,9 +73,9 @@ public class AddItemsToCartTest extends BaseTest {
         String itemPrice3 =item3.getItemPrice();
         item3.clickAddToCartButton();
 
-           Assert.assertTrue(headerPage.isCartBadgeVisible());
-           Assert.assertEquals(headerPage.getNumberInBadge(), 3);
-        headerPage.clickCartIcon();
+           Assert.assertTrue(inventoryPage.getHeader().isCartBadgeVisible());
+           Assert.assertEquals(inventoryPage.getHeader().getNumberInBadge(), 3);
+        inventoryPage.getHeader().clickCartIcon();
            Assert.assertTrue(cartPage.isCheckoutButtonDisplayed());
            System.out.println("EXPECTED: " + itemName + ", " +itemName2+", "+ itemName3);
            System.out.println("ACTUAL: " + cartPage.getItemInCartName());
@@ -98,15 +96,11 @@ public class AddItemsToCartTest extends BaseTest {
            Assert .assertEquals(singleItemPage.getSingleItemName(), itemName);
            Assert .assertEquals(singleItemPage.getSingleItemPrice(), itemPrice);
         singleItemPage.clickAddToCartButton();
-           Assert.assertEquals(headerPage.getNumberInBadge(), 1);
-        headerPage.clickCartIcon();
+           Assert.assertEquals(inventoryPage.getHeader().getNumberInBadge(), 1);
+        inventoryPage.getHeader().clickCartIcon();
            Assert.assertTrue(cartPage.isCheckoutButtonDisplayed());
            Assert.assertEquals(cartPage.getItemInCartName(), itemName);
            Assert.assertEquals(cartPage.getItemInCartPrice(), itemPrice);
        }
 
-    @AfterMethod
-    public void tearDown(ITestResult result) {
-        driver.quit();
-    }
 }

@@ -1,6 +1,7 @@
 package pages;
 
 import base.BasePage;
+import components.Header;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -10,10 +11,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CartPage extends BasePage {
+    private Header header;
     public CartPage(WebDriver driver) {
         super(driver);
+        header = new Header(driver);
     }
-
+    public Header getHeader(){
+        return header;
+    }
     //-----------------------Lokatori-------------------------------
 
     @FindBy(id = "checkout")

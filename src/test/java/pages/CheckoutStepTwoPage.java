@@ -1,6 +1,7 @@
 package pages;
 
 import base.BasePage;
+import components.Header;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -10,8 +11,10 @@ import java.util.List;
 import java.util.Random;
 
 public class CheckoutStepTwoPage extends BasePage {
+    private Header header;
     public CheckoutStepTwoPage(WebDriver driver) {
         super(driver);
+        header = new Header(driver);
     }
    WebElement randomItem;
 
