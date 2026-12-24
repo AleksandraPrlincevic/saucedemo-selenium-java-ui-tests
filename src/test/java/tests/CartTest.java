@@ -4,7 +4,6 @@ import base.BaseTest;
 import components.Header;
 import components.InventoryItemComponent;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
@@ -26,7 +25,7 @@ public class CartTest extends BaseTest {
 
     @BeforeMethod
     public void testSetUp() throws InterruptedException {
-        driver = new FirefoxDriver();
+
         shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
         driver.manage().window().maximize();
         driver.navigate().to("https://www.saucedemo.com/");
