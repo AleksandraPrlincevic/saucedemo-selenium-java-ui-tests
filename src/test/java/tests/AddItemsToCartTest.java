@@ -4,7 +4,6 @@ import base.BaseTest;
 import components.Header;
 import components.InventoryItemComponent;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import pages.*;
 import utils.TestData;
@@ -24,7 +23,7 @@ public class AddItemsToCartTest extends BaseTest {
 
     @BeforeMethod
     public void testSetUp() throws InterruptedException {
-        driver = new FirefoxDriver();
+
         shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
         driver.manage().window().maximize();
         driver.navigate().to("https://www.saucedemo.com/");
@@ -104,7 +103,7 @@ public class AddItemsToCartTest extends BaseTest {
            Assert.assertTrue(cartPage.isCheckoutButtonDisplayed());
            Assert.assertEquals(cartPage.getItemInCartName(), itemName);
            Assert.assertEquals(cartPage.getItemInCartPrice(), itemPrice);
-     }
+       }
 
     @AfterMethod
     public void tearDown(ITestResult result) {

@@ -1,7 +1,6 @@
 package tests;
 
 import base.BaseTest;
-import org.openqa.selenium.firefox.FirefoxDriver;
 import utils.TestData;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -19,7 +18,7 @@ public class LoginTest  extends BaseTest {
 
     @BeforeMethod
     public void testSetUp() {
-        driver = new FirefoxDriver();
+
         shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
         driver.manage().window().maximize();
         driver.navigate().to("https://www.saucedemo.com/");
