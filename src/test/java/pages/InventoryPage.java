@@ -1,7 +1,7 @@
 package pages;
 
 import base.BasePage;
-import com.sun.jna.WString;
+import components.Header;
 import components.InventoryItemComponent;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -15,11 +15,14 @@ import java.util.List;
 import java.util.Random;
 
 public class InventoryPage extends BasePage {
-
+    private Header header;
     public InventoryPage(WebDriver driver) {
         super(driver);
+        header = new Header(driver);
     }
-
+    public Header getHeader(){
+        return header;
+    }
     //-----------------------Lokatori--------------------
 
 
