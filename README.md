@@ -14,7 +14,6 @@ A later, more advanced version of this project, built with **Cypress** and **Jav
  - Java (OpenJDK 26)
  - IntelliJ IDEA 2026.1
  - Selenium WebDriver 4.43.0
- - WebDriverManager (Boni Garcia) – automatic browser driver management
  - TestNG 7.12.0
  - Maven
  - Page Object Model with Selenium PageFactory
@@ -43,9 +42,8 @@ Open the project in IntelliJ IDEA and run tests directly from the IDE.
 Automated test execution is configured through GitHub Actions.
 
 ## Project Structure
-* `base` - base classes: `BasePage` (parent for all Page Objects, initializes elements and
-  explicit wait) and `BaseTest` (parent for test classes, declares Page Object fields and
-  sets up the browser driver)
+* `base` - base classes: `BasePage` (parent for all Page Objects, initializes PageFactory elements and
+  explicit wait) and `BaseTest` (parent for test classes, handles browser setup and teardown)
 * `pages` - Page Object Model classes for each page of the site
 * `components` — `Header` (reusable, shared across pages) and `InventoryItemComponent`
 * `tests` - test classes
