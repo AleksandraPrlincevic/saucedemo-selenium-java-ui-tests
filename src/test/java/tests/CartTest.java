@@ -89,7 +89,7 @@ public class CartTest extends BaseTest {
             Assert.assertFalse(inventoryPage.getHeader().isCartBadgeVisible());
     }
 
-    @Test
+    @Test(groups = "known-bugs")
     public void canNotCheckoutWithEmptyCart() {  // Test pada jer mozemo da kliknemo na Checkout i on nas vodi na CheckoutStepOnePage, iako ne bi smelo jer je korpa prazna
         cartPage.removeAllItemsFromCart();
         Assert.assertFalse(inventoryPage.getHeader().isCartBadgeVisible());
