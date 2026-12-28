@@ -20,6 +20,7 @@ A later, more advanced version of this project, built with **Cypress** and **Jav
  - Page Object Model with Selenium PageFactory
  - Firefox browser
  - OS: Windows 11 Pro
+ - GitHub Actions – CI workflow for automated test execution on pull requests and pushes to main  
 
 ## Prerequisites:
  - IntelliJ IDEA (includes bundled Maven — no separate installation needed)
@@ -34,7 +35,12 @@ Clone the repository in IDE terminal:
 git clone https://github.com/AleksandraPrlincevic/saucedemo-selenium-java-ui-tests.git
 ```
 ## How to run:
+
+### Locally
 Open the project in IntelliJ IDEA and run tests directly from the IDE.
+
+### Continuous Integration
+Automated test execution is configured through GitHub Actions.
 
 ## Project Structure
 * `base` - base classes: `BasePage` (parent for all Page Objects, initializes elements and
@@ -45,6 +51,7 @@ Open the project in IntelliJ IDEA and run tests directly from the IDE.
 * `tests` - test classes
 * `utils` -  test data (username/password)
 * `manual_testing` - manual testing documented in Excel
+* `.github/workflows/` - GitHub Actions CI workflow configuration
 ## What's Covered
 
 * Login — valid/invalid credentials
