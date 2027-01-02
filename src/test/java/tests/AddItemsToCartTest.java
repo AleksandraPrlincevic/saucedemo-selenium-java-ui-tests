@@ -5,13 +5,11 @@ import components.InventoryItemComponent;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import pages.*;
-import utils.TestData;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,7 +31,7 @@ public class AddItemsToCartTest extends BaseTest {
         singleItemPage = new SingleItemPage(driver);
         cartPage = new CartPage(driver);
 
-        loginPage.login(TestData.validUsername, TestData.validPassword);
+        loginPage.login(System.getenv("USERNAME"), System.getenv("PASSWORD"));
  }
     @Test(priority = 1)
     public void canAddOneItemFromInventoryPage() throws InterruptedException {

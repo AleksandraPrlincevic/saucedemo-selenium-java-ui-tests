@@ -12,8 +12,6 @@ public class LoginPage extends BasePage {
     public LoginPage(WebDriver driver) {
         super(driver);
     }
-    String username;
-    String password;
 
 //-----------------------Lokatori-----------------------------------
 
@@ -25,6 +23,9 @@ public class LoginPage extends BasePage {
 
     @FindBy(id="login-button")
     public WebElement loginButton;
+
+    @FindBy(id="login_button_container")
+    public WebElement loginContainer;
 
 // ---------------------jos Lokatora za Asertacije --------------------------
 
@@ -56,5 +57,15 @@ public class LoginPage extends BasePage {
         inputInUsernameField(username);
         inputInPasswordField(password);
         clickLoginButton();
+    }
+
+    public boolean isErrorMessageDisplayed(){
+        return errorMessage.isDisplayed();
+    }
+    public boolean isLoginButtonDisplayed(){
+        return loginButton.isDisplayed();
+    }
+    public boolean isLoginContainerDisplayed() {
+        return loginContainer.isDisplayed();
     }
 }

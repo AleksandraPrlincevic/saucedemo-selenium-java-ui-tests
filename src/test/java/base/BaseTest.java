@@ -15,7 +15,7 @@ import org.testng.annotations.BeforeMethod;
 import pages.*;
 
 import java.time.Duration;
-
+import utils.TestData;
 public class BaseTest {
     protected WebDriver driver;
     protected WebDriverWait shortWait;
@@ -27,7 +27,7 @@ public class BaseTest {
         driver = new FirefoxDriver(options);
         shortWait = new WebDriverWait(driver, Duration.ofSeconds(5));
         driver.manage().window().maximize();
-        driver.navigate().to("https://www.saucedemo.com/");
+        driver.navigate().to(TestData.BASE_URL);
     }
     @AfterMethod
     public void tearDown(ITestResult result) {

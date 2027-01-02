@@ -62,5 +62,8 @@ public class InventoryPage extends BasePage {
          chosenRandomItems.add(newRandomItem);
          return new InventoryItemComponent(driver, newRandomItem);
     }
+    public String getButtonText(){
+          return addToCartButton.getText();
+    }
 
 }
