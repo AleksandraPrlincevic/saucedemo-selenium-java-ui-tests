@@ -1,137 +1,70 @@
 package tests;
 
 import base.BaseTest;
-import pages.CartPage;
-import pages.SingleItemPage;
 import utils.TestData;
 import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
-import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
-import components.Header;
 import pages.InventoryPage;
 import pages.LoginPage;
-
-import java.time.Duration;
 
 public class LoginTest  extends BaseTest {
 
     private LoginPage loginPage;
-    private InventoryPage inventoryPage;
 
     @BeforeMethod
     public void testSetUp() {
-
         loginPage = new LoginPage(driver);
-        inventoryPage = new InventoryPage(driver);
     }
-
 
     @Test(priority = 1)
     public void canLoginWithValidCredentials() {
+        InventoryPage inventoryPage = new InventoryPage(driver);
+        Assert.assertTrue(loginPage.isLoginContainerDisplayed());
 
-        Assert.assertEquals(inventoryPage.getHeader().logoText.getText(), "Swag Labs");
+        loginPage.login(System.getenv("USERNAME"), System.getenv("PASSWORD"));
+        shortWait.until(ExpectedConditions.urlToBe(TestData.INVENTORY_URL));
 
-        loginPage.inputInUsernameField(TestData.validUsername);
-        loginPage.inputInPasswordField(TestData.validPassword);
-        loginPage.clickLoginButton();
-
-        shortWait.until(ExpectedConditions.urlToBe("https://www.saucedemo.com/inventory.html"));
-
-        String actualURL = driver.getCurrentUrl();
-        String expectedURL = "https://www.saucedemo.com/inventory.html"; // neku vrstu ove asertacije smo vec imali u waitu
-        Assert.assertEquals(actualURL, expectedURL);
-
-        Assert.assertTrue(inventoryPage.getHeader().cartIcon.isDisplayed());
-
-        Assert.assertEquals(inventoryPage.addToCartButton.getText(), "Add to cart");
+        Assert.assertEquals(driver.getCurrentUrl(), TestData.INVENTORY_URL);// neku vrstu ove asertacije smo vec imali u waitu
+        Assert.assertTrue(inventoryPage.getHeader().isCartIconDisplayed());
+        Assert.assertEquals(inventoryPage.getButtonText(), "Add to cart");
     }
 
-    @Test(priority = 10)
+    @Test(priority = 2)
     public void canNotLoginWithInvalidUsername() {
-
-        Assert.assertEquals(inventoryPage.getHeader().logoText.getText(), "Swag Labs");
-
-        loginPage.inputInUsernameField(TestData.invalidUsername);
-        loginPage.inputInPasswordField(TestData.validPassword);
-        loginPage.clickLoginButton();
-
-        String actualURL = driver.getCurrentUrl();
-        String expectedURL = "https://www.saucedemo.com/";
-        Assert.assertEquals(actualURL, expectedURL);
-
-        Assert.assertTrue(loginPage.errorMessage.isDisplayed());
-        Assert.assertTrue(loginPage.loginButton.isDisplayed());
+        loginPage.login(TestData.invalidUsername, System.getenv("PASSWORD"));
+        verifyFailedLogin();
     }
 
-    @Test(priority = 20)
+    @Test(priority = 3)
     public void canNotLoginWithInvalidPassword() {
-
-        Assert.assertEquals(inventoryPage.getHeader().logoText.getText(), "Swag Labs");
-
-        loginPage.inputInUsernameField(TestData.validUsername);
-        loginPage.inputInPasswordField(TestData.invalidPassword);
-        loginPage.clickLoginButton();
-
-        String actualURL = driver.getCurrentUrl();
-        String expectedURL = "https://www.saucedemo.com/";
-        Assert.assertEquals(actualURL, expectedURL);
-
-        Assert.assertTrue(loginPage.errorMessage.isDisplayed());
-        Assert.assertTrue(loginPage.loginButton.isDisplayed());
+        loginPage.login(System.getenv("USERNAME"), TestData.invalidPassword);
+        verifyFailedLogin();
     }
 
-    @Test(priority = 22)
+    @Test(priority = 4)
     public void canNotLoginWithEmptyUsernameField() {
-
-        Assert.assertEquals(inventoryPage.getHeader().logoText.getText(), "Swag Labs");
-
-        loginPage.inputInUsernameField("");
-        loginPage.inputInPasswordField(TestData.validPassword);
-        loginPage.clickLoginButton();
-
-        String actualURL = driver.getCurrentUrl();
-        String expectedURL = "https://www.saucedemo.com/";
-        Assert.assertEquals(actualURL, expectedURL);
-
-        Assert.assertTrue(loginPage.errorMessage.isDisplayed());
-        Assert.assertTrue(loginPage.loginButton.isDisplayed());
+        loginPage.login("", System.getenv("PASSWORD"));
+        verifyFailedLogin();
     }
 
-    @Test(priority = 24)
+    @Test(priority = 5)
     public void canNotLoginWithEmptyPasswordField() {
-
-        Assert.assertEquals(inventoryPage.getHeader().logoText.getText(), "Swag Labs");
-
-        loginPage.inputInUsernameField(TestData.validUsername);
-        loginPage.inputInPasswordField("");
-        loginPage.clickLoginButton();
-
-        String actualURL = driver.getCurrentUrl();
-        String expectedURL = "https://www.saucedemo.com/";
-        Assert.assertEquals(actualURL, expectedURL);
-
-        Assert.assertTrue(loginPage.errorMessage.isDisplayed());
-        Assert.assertTrue(loginPage.loginButton.isDisplayed());
+        loginPage.login(System.getenv("USERNAME"), "");
+        verifyFailedLogin();
     }
 
-    @Test(priority = 26)
+    @Test(priority = 6)
     public void canNotLoginWithEmptyUsernameAndPasswordFields() {
+        loginPage.login("", "");
+        verifyFailedLogin();
+    }
 
-        Assert.assertEquals(inventoryPage.getHeader().logoText.getText(), "Swag Labs");
-
-        loginPage.inputInUsernameField("");
-        loginPage.inputInPasswordField("");
-        loginPage.clickLoginButton();
-
-        String actualURL = driver.getCurrentUrl();
-        String expectedURL = "https://www.saucedemo.com/";
-        Assert.assertEquals(actualURL, expectedURL);
-
-        Assert.assertTrue(loginPage.errorMessage.isDisplayed());
-        Assert.assertTrue(loginPage.loginButton.isDisplayed());
+    private void verifyFailedLogin() {
+        Assert.assertEquals(driver.getCurrentUrl(), TestData.BASE_URL);
+        Assert.assertTrue(loginPage.isErrorMessageDisplayed());
+        Assert.assertTrue(loginPage.isLoginButtonDisplayed());
     }
 
 }

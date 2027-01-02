@@ -19,3 +19,8 @@ jobs:
           java-version: '26'
       - name: Run Selenium tests
         run: mvn clean test -DexcludedGroups=known-bugs
+        env:
+          SELENIUM_USERNAME: ${{secrets.SAUCE_USERNAME}}
+          SELENIUM_PASSWORD: ${{secrets.SAUCE_PASSWORD}}
+          BASE_URL: ${{vars.BASE_URL}}
+          INVENTORY_URL: ${{vars.INVENTORY_URL}}

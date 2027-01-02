@@ -60,4 +60,9 @@ public class Header extends BasePage {
         return driver.findElement(By.className("title")).getText();
     }
 
+    public boolean isCartIconDisplayed() {
+        return cartIcon.isDisplayed();
+    }
+
+
 }

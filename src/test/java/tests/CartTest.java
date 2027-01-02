@@ -1,7 +1,6 @@
 package tests;
 
 import base.BaseTest;
-import components.Header;
 import components.InventoryItemComponent;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -10,9 +9,6 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.*;
-import utils.TestData;
-
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -39,7 +35,7 @@ public class CartTest extends BaseTest {
         checkoutStepTwoPage = new CheckoutStepTwoPage(driver);
         checkoutCompletePage = new CheckoutCompletePage(driver);
 
-        loginPage.login(TestData.validUsername, TestData.validPassword);
+        loginPage.login(System.getenv("USERNAME"), System.getenv("PASSWORD"));
 
         List<WebElement> chosenRandomItems = new ArrayList<>();
         InventoryItemComponent item = inventoryPage.getInventoryItemComponent(chosenRandomItems);
